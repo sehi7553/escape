@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>다은이의 칼퇴 기원 탈출 게임! (지옥 난이도)</title>
+    <title>단이의 지옥탈출</title>
     <style>
         * { box-sizing: border-box; }
         html, body {
@@ -109,13 +109,13 @@
 </head>
 <body>
 
-    <h1>🏃‍♀️ 다은이의 지옥 탈출 🏃‍♀️</h1>
+    <h1>🏃‍♀️ 단이의 지옥탈출 🏃‍♀️</h1>
     <div id="ui">
         <div class="difficulty-select">
             <button class="difficulty-btn normal" data-difficulty="normal">정시 퇴근</button>
             <button class="difficulty-btn hell" data-difficulty="hell">당장 퇴근 (헬 지옥)</button>
         </div>
-        <div class="instructions">난이도를 선택하면 게임이 시작됩니다. 마우스 또는 터치로 다은이를 움직여 생존하세요!</div>
+        <div class="instructions">난이도를 선택하면 게임이 시작됩니다. 마우스 또는 터치로 단을 움직여 생존하세요!</div>
     </div>
     
     <div class="game-wrapper">
@@ -127,7 +127,7 @@
         const ctx = canvas.getContext('2d');
 
         let difficulty = 'normal'; // 'normal' | 'hell'
-        let daeun = { x: 180, y: 400, size: 30, speed: 7 }; // 다은이 속도 살짝 증가
+        let daeun = { x: 180, y: 400, size: 30, speed: 7 }; // 단 속도 살짝 증가
         let works = [];
         let score = 0;
         let gameOver = false;
@@ -232,7 +232,7 @@
             if (keys['ArrowDown'] && daeun.y < canvas.height - daeun.size - 15) daeun.y += daeun.speed;
 
             frameCount++;
-            // 다은이 대사 (2~4초마다 랜덤)
+            // 단 대사 (2~4초마다 랜덤)
             if (frameCount > daeunSpeech.showUntil && Math.random() < 0.02) {
                 daeunSpeech.text = daeunPhrases[Math.floor(Math.random() * daeunPhrases.length)];
                 daeunSpeech.showUntil = frameCount + 90 + Math.floor(Math.random() * 60);
@@ -282,7 +282,7 @@
             ctx.fillStyle = '#f8f9fa';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // 다은이 (아이콘과 이름표 중앙 정렬)
+            // 단 (아이콘과 이름표 중앙 정렬)
             const centerX = daeun.x + daeun.size / 2;
             ctx.textAlign = 'center';
             ctx.font = '30px Arial';
@@ -290,10 +290,10 @@
             ctx.font = '14px Malgun Gothic';
             ctx.fillStyle = '#1e40af';
             ctx.fontWeight = 'bold';
-            ctx.fillText('다은', centerX, daeun.y + daeun.size + 15);
+            ctx.fillText('단', centerX, daeun.y + daeun.size + 15);
             ctx.textAlign = 'left';
 
-            // 다은이 말풍선
+            // 단 말풍선
             if (daeunSpeech.text && frameCount < daeunSpeech.showUntil && !gameOver && !gameWin) {
                 ctx.font = '13px Malgun Gothic';
                 const metrics = ctx.measureText(daeunSpeech.text);
@@ -363,7 +363,7 @@
                 ctx.fillText('🎉 칼퇴 성공! 🎉', canvas.width / 2, canvas.height / 2 - 20);
                 ctx.fillStyle = '#343a40';
                 ctx.font = '20px Malgun Gothic';
-                ctx.fillText('다은이는 자유의 몸입니다.', canvas.width / 2, canvas.height / 2 + 30);
+                ctx.fillText('단은 자유의 몸입니다.', canvas.width / 2, canvas.height / 2 + 30);
                 ctx.textAlign = 'left';
             }
         }
@@ -378,5 +378,7 @@
 
         draw();
     </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9418450508144192"
+        crossorigin="anonymous"></script>
 </body>
 </html>
